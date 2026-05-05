@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Graphs — Ecosystem CA Simulator</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="page-graphs">
+  <header class="site-header">
+    <h1><a href="/">Ecosystem CA Simulator</a></h1>
+    <nav class="header-nav">
+      <a href="/simulation">Simulation</a>
+      <a href="/graphs" class="active">Graphs</a>
+      <a href="/metrics">Metrics</a>
+    </nav>
+  </header>
+  <main class="graphs-main">
+    <section class="chart-card">
+      <h2>Original model</h2>
+      <p class="chart-desc">Population A (prey) and Population B (predators) over time. Local rules + APRA.</p>
+      <div class="chart-wrap">
+        <canvas id="chart-population"></canvas>
+      </div>
+    </section>
+    <section class="chart-card chart-card-experiment">
+      <h2>Collapsing simulation</h2>
+      <p class="chart-desc">Population A (prey) and B (predators) over time.</p>
+      <div class="chart-wrap">
+        <canvas id="chart-collapse"></canvas>
+      </div>
+    </section>
+  </main>
+  <script src="/static/js/ui.js"></script>
+  <script src="/static/js/graphs.js"></script>
+</body>
+</html>

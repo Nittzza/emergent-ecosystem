@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Ecosystem CA Simulator</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="page-about">
+  <header class="site-header">
+    <h1><a href="/">Ecosystem CA Simulator</a></h1>
+    <nav class="header-nav">
+      <a href="/simulation">Simulation</a>
+      <a href="/graphs">Graphs</a>
+      <a href="/metrics">Metrics</a>
+      <a href="/about" class="active">About</a>
+    </nav>
+  </header>
+  <main class="about-main">
+    <article class="about-content">
+      <h2>About this tool</h2>
+      <p class="lead">A research-oriented dashboard for exploring predator–prey dynamics using a 2D cellular automaton with two agent types (Species A: prey, Species B: predator).</p>
+
+      <section>
+        <h3>Model</h3>
+        <p>The simulation runs on a toroidal grid. Each cell is either empty (0), prey (1), or predator (2). Agents interact via local rules: reproduction, movement, predation, and starvation. No global equations—emergent population oscillations and spatial clustering arise from these rules. The rules are tuned so that, over time, a balanced ecosystem emerges with prey outnumbering predators (roughly 5:1–10:1), analogous to a biomass pyramid.</p>
+      </section>
+
+      <section>
+        <h3>Lotka–Volterra dynamics</h3>
+        <p>In a forest patch you might see: 10,000 tons plants → 1,000 tons herbivores → 100 tons predators. Each trophic level is an order of magnitude smaller. The equilibrium emerges from feedback loops:</p>
+        <ul>
+          <li><strong>If prey increase</strong> → predators get more food → predator population increases → prey decrease.</li>
+          <li><strong>If prey decrease</strong> → predators starve → predator population decreases → prey recover.</li>
+        </ul>
+        <p>This cycle is classic Lotka–Volterra predator–prey dynamics. Our abstract agents (prey A, predator B) follow the same logic: predation and starvation couple the two populations so that balance arises on its own from the local rules.</p>
+      </section>
+
+      <section>
+        <h3>Metrics</h3>
+        <p><strong>Spatial entropy</strong> measures local mixing over 3×3 windows. <strong>Cluster count</strong> and <strong>largest cluster size</strong> use 8-connected components. <strong>Oscillation period</strong> is estimated from the prey time series autocorrelation. <strong>Stability</strong> is the inverse of normalized variance in a sliding window.</p>
+      </section>
+
+      <section>
+        <h3>Use</h3>
+        <p>Run the simulation from the Simulation page, then inspect time series and phase plots on Graphs and live metrics on Metrics. Reset and adjust speed as needed to explore parameter sensitivity and emergent behavior.</p>
+      </section>
+
+      <p class="about-footer">Ecosystem CA Simulator — Emergent Ecosystem Lab</p>
+    </article>
+  </main>
+  <script src="/static/js/ui.js"></script>
+</body>
+</html>

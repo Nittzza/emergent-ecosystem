@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulation — Ecosystem CA Simulator</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="page-simulation">
+  <header class="site-header">
+    <h1><a href="/">Ecosystem CA Simulator</a></h1>
+    <nav class="header-nav">
+      <a href="/simulation" class="active">Simulation</a>
+      <a href="/graphs">Graphs</a>
+      <a href="/metrics">Metrics</a>
+    </nav>
+  </header>
+  <main class="simulation-main">
+    <div class="simulation-grids">
+      <section class="simulation-block">
+        <aside class="controls-panel">
+          <h2>Controls</h2>
+          <div class="control-group">
+            <button type="button" id="btn-start" class="btn btn-primary">Start</button>
+            <button type="button" id="btn-pause" class="btn btn-secondary">Pause</button>
+            <button type="button" id="btn-reset" class="btn btn-secondary">Reset</button>
+          </div>
+          <div class="control-group">
+            <label for="speed-slider">Speed</label>
+            <input type="range" id="speed-slider" min="1" max="10" value="5" />
+            <span id="speed-value">5</span>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <span class="stat-label">Step</span>
+              <span id="stat-step" class="stat-value">0</span>
+            </div>
+          </div>
+        </aside>
+        <section class="canvas-section">
+          <div class="stats stats-inline">
+            <span class="stat stat-prey">Prey (A): <strong id="stat-prey">0</strong></span>
+            <span class="stat stat-predator">Predator (B): <strong id="stat-predator">0</strong></span>
+          </div>
+          <canvas id="grid-canvas" width="800" height="600"></canvas>
+        </section>
+      </section>
+      <section class="simulation-block">
+        <aside class="controls-panel controls-panel-collapse">
+          <h2>Controls</h2>
+          <div class="control-group">
+            <button type="button" id="btn-start-collapse" class="btn btn-primary">Start</button>
+            <button type="button" id="btn-pause-collapse" class="btn btn-secondary">Pause</button>
+            <button type="button" id="btn-reset-collapse" class="btn btn-secondary">Reset</button>
+          </div>
+          <div class="control-group">
+            <label for="speed-slider-collapse">Speed</label>
+            <input type="range" id="speed-slider-collapse" min="1" max="10" value="5" />
+            <span id="speed-value-collapse">5</span>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <span class="stat-label">Step</span>
+              <span id="stat-step-collapse" class="stat-value">0</span>
+            </div>
+          </div>
+        </aside>
+        <section class="canvas-section">
+          <div class="stats stats-inline">
+            <span class="stat stat-prey">Prey (A): <strong id="stat-prey-collapse">0</strong></span>
+            <span class="stat stat-predator">Predator (B): <strong id="stat-predator-collapse">0</strong></span>
+          </div>
+          <canvas id="grid-canvas-collapse" width="800" height="600"></canvas>
+        </section>
+      </section>
+    </div>
+  </main>
+  <script src="/static/js/ui.js"></script>
+  <script src="/static/js/simulation.js"></script>
+</body>
+</html>

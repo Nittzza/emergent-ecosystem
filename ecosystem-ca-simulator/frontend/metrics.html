@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metrics — Ecosystem CA Simulator</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="page-metrics">
+  <header class="site-header">
+    <h1><a href="/">Ecosystem CA Simulator</a></h1>
+    <nav class="header-nav">
+      <a href="/simulation">Simulation</a>
+      <a href="/graphs">Graphs</a>
+      <a href="/metrics" class="active">Metrics</a>
+    </nav>
+  </header>
+  <main class="metrics-main">
+    <section class="metrics-dashboard">
+      <h2 class="dashboard-title">Simulation metrics</h2>
+      <p class="dashboard-desc">Live metrics from the current grid and population history. Values update while the simulation runs.</p>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <h3>Spatial entropy</h3>
+          <div class="metric-value" id="metric-spatial-entropy">—</div>
+          <p class="metric-desc">Local entropy over 3×3 windows. Higher = more mixed spatial distribution.</p>
+        </div>
+        <div class="metric-card">
+          <h3>Population oscillation period</h3>
+          <div class="metric-value" id="metric-oscillation-period">—</div>
+          <p class="metric-desc" id="metric-oscillation-desc">Estimated dominant period (steps). Requires sufficient history.</p>
+        </div>
+        <div class="metric-card metric-card-wide">
+          <h3>System stability indicator</h3>
+          <div class="metric-value" id="metric-stability">—</div>
+          <p class="metric-desc">Inverse of normalized variance in recent window. Higher = more stable total population.</p>
+          <div class="stability-bar">
+            <div class="stability-fill" id="stability-fill"></div>
+          </div>
+        </div>
+      </div>
+      <div class="metrics-meta">
+        <span class="meta-step">Step: <strong id="meta-step">0</strong></span>
+        <span class="meta-pop">Prey: <strong id="meta-prey" class="stat-prey">0</strong> · Predator: <strong id="meta-predator" class="stat-predator">0</strong></span>
+      </div>
+    </section>
+  </main>
+  <script src="/static/js/ui.js"></script>
+  <script src="/static/js/metrics.js"></script>
+</body>
+</html>
